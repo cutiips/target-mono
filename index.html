@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monopage Target Site — Totally Serious</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#0a2a2f;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.05);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.7);
+      --line: rgba(255,255,255,.12);
+      --shadow: 0 18px 70px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 15% 15%, rgba(89,243,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 85% 25%, rgba(255,120,219,.16), transparent 55%),
+        radial-gradient(800px 600px at 55% 95%, rgba(123,255,167,.12), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Subtle grain */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      pointer-events:none;
+      opacity:.22;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:28px 18px 80px}
+    header{
+      position:sticky; top:0;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(10,16,32,.75), rgba(10,16,32,.35));
+      border-bottom:1px solid rgba(255,255,255,.08);
+      z-index:20;
+    }
+    .nav{
+      max-width:1100px; margin:0 auto;
+      padding:14px 18px;
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.8), rgba(255,255,255,.12) 55%, rgba(0,0,0,.15)),
+                  linear-gradient(135deg, rgba(89,243,255,.85), rgba(255,120,219,.75));
+      box-shadow: 0 10px 24px rgba(0,0,0,.28);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+      transform: rotate(25deg);
+      animation: shine 4.2s linear infinite;
+      opacity:.55;
+    }
+    @keyframes shine{
+      0%{transform:translateX(-45%) rotate(25deg)}
+      100%{transform:translateX(45%) rotate(25deg)}
+    }
+    .brand b{font-weight:760}
+    .brand small{color:var(--muted)}
+    .links{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .pill{
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+      cursor:pointer;
+      color:var(--text);
+      font-weight:600;
+      font-size:13px;
+    }
+    .pill:hover{transform:translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22)}
+    .pill:active{transform:translateY(0)}
+    .pill.primary{
+      border-color: rgba(89,243,255,.42);
+      background: linear-gradient(135deg, rgba(89,243,255,.18), rgba(255,120,219,.12));
+    }
+
+    .hero{
+      padding:44px 0 20px;
+      display:grid;
+      grid-template-columns: 1.25fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:26px}
+    }
+
+    .card{
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card.pad{padding:22px}
+    .h-eyebrow{
+      display:inline-flex; gap:8px; align-items:center;
+      color:var(--muted);
+      font-weight:650;
+      font-size:13px;
+      letter-spacing:.3px;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:50%;
+      background: rgba(123,255,167,.9);
+      box-shadow: 0 0 0 6px rgba(123,255,167,.12);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1); opacity:.95}
+      50%{transform:scale(1.15); opacity:.75}
+    }
+    h1{
+      margin:10px 0 10px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height:1.08;
+      letter-spacing:-.8px;
+    }
+    p{margin: 10px 0; color: rgba(255,255,255,.84)}
+    .muted{color:var(--muted)}
+    .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .14s ease, border-color .2s ease, background .2s ease;
+      display:inline-flex; gap:10px; align-items:center;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.26); background: rgba(255,255,255,.09)}
+    .btn:active{transform: translateY(0)}
+    .btn.primary{
+      border-color: rgba(255,120,219,.45);
+      background: linear-gradient(135deg, rgba(255,120,219,.22), rgba(89,243,255,.12));
+    }
+    .kbd{
+      font: 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      padding: 4px 7px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      border-radius: 9px;
+      color: rgba(255,255,255,.86);
+    }
+
+    /* Right-side mini console */
+    .console{
+      display:flex;
+      flex-direction:column;
+      min-height: 100%;
+    }
+    .console-top{
+      padding:18px 18px 10px;
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .lights{display:flex; gap:7px; align-items:center}
+    .light{width:10px; height:10px; border-radius:50%}
+    .light.r{background: rgba(255,97,97,.9)}
+    .light.y{background: rgba(255,206,97,.9)}
+    .light.g{background: rgba(123,255,167,.9)}
+    .console-title{
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .console-body{
+      padding:14px 18px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+    .log{
+      font: 13px/1.35 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      color: rgba(255,255,255,.85);
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding: 10px 12px;
+      overflow:hidden;
+      position:relative;
+    }
+    .log strong{color: rgba(255,255,255,.95)}
+    .log .tag{
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      margin-right:8px;
+      color: rgba(255,255,255,.82);
+    }
+
+    /* Sections */
+    section{margin-top:18px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 950px){.grid{grid-template-columns:1fr}}
+    .tile{
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      position:relative;
+      overflow:hidden;
+      transform: translateY(0);
+      transition: transform .18s ease, border-color .2s ease, background .2s ease;
+    }
+    .tile:hover{transform: translateY(-2px); border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.07)}
+    .tile h3{margin: 0 0 8px; font-size: 16px; letter-spacing:-.2px}
+    .tile p{margin: 0; color: rgba(255,255,255,.78); font-size: 14px}
+    .spark{
+      position:absolute; inset:auto -60px -60px auto;
+      width:140px; height:140px;
+      background: radial-gradient(circle at 30% 30%, rgba(89,243,255,.35), transparent 60%);
+      filter: blur(0px);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+
+    /* Floating blobs */
+    .blob{
+      position:fixed;
+      width: 440px; height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,120,219,.22), rgba(255,120,219,.02) 60%);
+      filter: blur(2px);
+      pointer-events:none;
+      opacity:.9;
+      mix-blend-mode: screen;
+      animation: drift 14s ease-in-out infinite;
+      top: -160px; left: -160px;
+    }
+    .blob.b2{
+      width: 520px; height: 520px;
+      background: radial-gradient(circle at 30% 30%, rgba(89,243,255,.20), rgba(89,243,255,.02) 62%);
+      top: auto; bottom: -210px; left: auto; right: -210px;
+      animation-duration: 18s;
+    }
+    @keyframes drift{
+      0%,100%{transform: translate(0,0) scale(1)}
+      50%{transform: translate(40px, 22px) scale(1.05)}
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(20px);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .25s ease;
+      z-index: 50;
+      max-width: min(560px, calc(100% - 28px));
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast .inner{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,16,32,.72);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 70px rgba(0,0,0,.45);
+    }
+    .toast .emoji{font-size:18px}
+    .toast .title{font-weight:850}
+    .toast .msg{color: rgba(255,255,255,.8); font-size: 14px}
+
+    /* Footer */
+    footer{
+      margin-top: 18px;
+      padding: 18px 0 0;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.7);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    /* Tiny confetti */
+    .confetti{
+      position:fixed;
+      left:0; top:0;
+      width:100%; height:100%;
+      pointer-events:none;
+      z-index:40;
+      overflow:hidden;
+    }
+    .confetti i{
+      position:absolute;
+      width:8px; height:12px;
+      border-radius: 2px;
+      opacity:.95;
+      transform: translateY(-30px) rotate(0deg);
+      animation: fall 1200ms linear forwards;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,.25));
+    }
+    @keyframes fall{
+      to { transform: translateY(calc(100vh + 40px)) rotate(540deg); opacity: 0.95; }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce){
+      *{animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior:auto !important;}
+      body::before{opacity:.10}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <b>One-Page Target</b><br/>
+          <small class="muted">A harmless playground for tests</small>
+        </div>
+      </div>
+      <div class="links">
+        <a class="pill" href="#features">Features</a>
+        <a class="pill" href="#playground">Playground</a>
+        <a class="pill" href="#faq">FAQ</a>
+        <button class="pill primary" id="btnSurprise" type="button">Surprise me</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="card pad">
+        <div class="h-eyebrow"><span class="dot" aria-hidden="true"></span>Live demo target • no backend • pure vibes</div>
+        <h1>
+          Hello, human. This page is 100% real.
+          <br/>
+          <span class="muted">The seriousness is… optional.</span>
+        </h1>
+        <p>
+          Use it to test prompts, UI updates, DOM edits, text replacements, theme swaps, or whatever your tool chain dreams of.
+          It has a few interactive elements so you can verify changes quickly.
+        </p>
+        <p class="muted">
+          Try: <span class="kbd">S</span> for a tiny surprise, <span
