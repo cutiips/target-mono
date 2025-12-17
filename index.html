@@ -385,4 +385,372 @@
           It has a few interactive elements so you can verify changes quickly.
         </p>
         <p class="muted">
-          Try: <span class="kbd">S</span> for a tiny surprise, <span
+          Try: <span class="kbd">S</span> for a tiny surprise, <span class="kbd">T</span> to toggle theme, <span class="kbd">/</span> to focus the input.
+        </p>
+
+        <div class="row">
+          <button class="btn primary" id="btnLaunch" type="button">
+            <span aria-hidden="true">🚀</span> Launch Tiny Confetti
+          </button>
+          <button class="btn" id="btnToggleTheme" type="button">
+            <span aria-hidden="true">🌓</span> Toggle Mood
+          </button>
+          <button class="btn" id="btnRename" type="button">
+            <span aria-hidden="true">🪄</span> Rename the Button
+          </button>
+        </div>
+      </div>
+
+      <div class="card console">
+        <div class="console-top">
+          <div class="lights" aria-hidden="true">
+            <span class="light r"></span>
+            <span class="light y"></span>
+            <span class="light g"></span>
+          </div>
+          <div class="console-title">Mini Console</div>
+        </div>
+        <div class="console-body" id="console">
+          <div class="log"><span class="tag">READY</span><strong>System</strong>: Page initialized. Awaiting mischief…</div>
+          <div class="log"><span class="tag">TIP</span><strong>Hint</strong>: Click “Surprise me” or press <span class="kbd">S</span>.</div>
+          <div class="log"><span class="tag">NOTE</span><strong>Reminder</strong>: This is a static file. No cookies were harmed.</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="features" class="card pad">
+      <h2 style="margin:0 0 10px; letter-spacing:-.4px;">Features that look fancy but stay simple</h2>
+      <p class="muted" style="margin:0 0 14px;">
+        Perfect for automated edits: text changes, style changes, adding sections, swapping images, and JS tweaks.
+      </p>
+
+      <div class="grid">
+        <div class="tile">
+          <div class="spark" aria-hidden="true"></div>
+          <h3>Editable content blocks</h3>
+          <p>Update headings, paragraphs, or buttons and instantly see the result.</p>
+        </div>
+        <div class="tile">
+          <div class="spark" aria-hidden="true"></div>
+          <h3>Interactive playground</h3>
+          <p>Input + counter + random “motivational” messages for quick testing.</p>
+        </div>
+        <div class="tile">
+          <div class="spark" aria-hidden="true"></div>
+          <h3>Theme toggle</h3>
+          <p>Switch mood without reloading. Great to validate CSS changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="card pad">
+      <h2 style="margin:0 0 10px; letter-spacing:-.4px;">Playground</h2>
+      <p class="muted" style="margin:0 0 14px;">Type something, click stuff, watch the mini console log it.</p>
+
+      <div style="display:grid; grid-template-columns: 1fr 260px; gap:14px; align-items:start;">
+        <div class="tile" style="margin:0">
+          <h3 style="margin-top:0">Your message goes here</h3>
+          <p class="muted" style="margin-top:0">This input is intentionally dramatic.</p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+            <input
+              id="txt"
+              type="text"
+              placeholder="Type here, then press Enter…"
+              style="flex:1; min-width:220px; padding:12px 12px; border-radius:14px;
+                     border:1px solid rgba(255,255,255,.16);
+                     background: rgba(0,0,0,.18);
+                     color: rgba(255,255,255,.92);
+                     outline:none;"
+              autocomplete="off"
+            />
+            <button class="btn primary" id="btnSend" type="button"><span aria-hidden="true">📨</span> Send</button>
+            <button class="btn" id="btnClear" type="button"><span aria-hidden="true">🧹</span> Clear</button>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <span class="pill" id="counterPill" style="cursor:default;">Clicks: <b id="clicks">0</b></span>
+            <span class="pill" id="moodPill" style="cursor:default;">Mood: <b id="mood">Chill</b></span>
+            <span class="pill" id="fortunePill" style="cursor:default;">Fortune: <b id="fortune">Loading…</b></span>
+          </div>
+        </div>
+
+        <div class="tile" style="margin:0">
+          <h3 style="margin-top:0">Quick actions</h3>
+          <p class="muted">Small buttons, big energy.</p>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+            <button class="btn" id="btnPing" type="button"><span aria-hidden="true">📡</span> Ping</button>
+            <button class="btn" id="btnJoke" type="button"><span aria-hidden="true">🥐</span> Random joke</button>
+            <button class="btn" id="btnSpin" type="button"><span aria-hidden="true">🌀</span> Spin logo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="card pad">
+      <h2 style="margin:0 0 10px; letter-spacing:-.4px;">FAQ</h2>
+
+      <div class="grid">
+        <div class="tile">
+          <h3>Is this production-ready?</h3>
+          <p>No. It’s “demo-ready”. Like a cardboard spaceship: convincing from far away.</p>
+        </div>
+        <div class="tile">
+          <h3>Does it have dependencies?</h3>
+          <p>None. Just this single HTML file. Like a lone wolf… with CSS.</p>
+        </div>
+        <div class="tile">
+          <h3>Can I modify it easily?</h3>
+          <p>Yes. It’s intentionally straightforward: sections, cards, buttons, and simple JS.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> One-Page Target • made for testing</div>
+      <div class="muted">Keyboard: <span class="kbd">S</span> surprise • <span class="kbd">T</span> theme • <span class="kbd">/</span> focus</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="inner">
+      <div class="emoji" id="toastEmoji">✨</div>
+      <div>
+        <div class="title" id="toastTitle">Toast</div>
+        <div class="msg" id="toastMsg">Hello from the bottom of the screen.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const $ = (sel) => document.querySelector(sel);
+      const consoleEl = $("#console");
+      const confettiEl = $("#confetti");
+
+      const state = {
+        clicks: 0,
+        mood: "Chill",
+        darkish: true,
+        renamed: false,
+        logoSpinning: false,
+      };
+
+      const fortunes = [
+        "You will refactor something and it will actually work.",
+        "A semicolon will not ruin your day (today).",
+        "Your next deploy will be suspiciously quiet.",
+        "You will find the bug. It will be a typo. It always is.",
+        "You will drink water. Yes, even you.",
+        "A test will pass for the wrong reason. Celebrate responsibly.",
+      ];
+
+      const jokes = [
+        "Why do programmers confuse Halloween and Christmas? Because OCT 31 == DEC 25.",
+        "I told my CSS it was too clingy. It said: “display: block;”.",
+        "JavaScript walked into a bar… and said: 'NaN'.",
+        "I asked the server for a joke. It replied: 503 — service unavailable.",
+        "I tried to catch fog once. Mist.",
+      ];
+
+      function nowTime(){
+        const d = new Date();
+        return d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+      }
+
+      function log(tag, title, msg){
+        const div = document.createElement("div");
+        div.className = "log";
+        div.innerHTML =
+          `<span class="tag">${escapeHtml(tag)}</span><strong>${escapeHtml(title)}</strong>: ${escapeHtml(msg)}`;
+        consoleEl.prepend(div);
+
+        // keep it tidy
+        while(consoleEl.children.length > 9) consoleEl.removeChild(consoleEl.lastElementChild);
+      }
+
+      function toast(emoji, title, msg){
+        $("#toastEmoji").textContent = emoji;
+        $("#toastTitle").textContent = title;
+        $("#toastMsg").textContent = msg;
+        const t = $("#toast");
+        t.classList.add("show");
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      function escapeHtml(s){
+        return String(s)
+          .replaceAll("&","&amp;")
+          .replaceAll("<","&lt;")
+          .replaceAll(">","&gt;")
+          .replaceAll('"',"&quot;")
+          .replaceAll("'","&#039;");
+      }
+
+      function setFortune(){
+        const f = fortunes[Math.floor(Math.random()*fortunes.length)];
+        $("#fortune").textContent = f;
+      }
+
+      function bumpClicks(){
+        state.clicks++;
+        $("#clicks").textContent = String(state.clicks);
+      }
+
+      function confettiBurst(count=26){
+        const rect = document.body.getBoundingClientRect();
+        for(let i=0;i<count;i++){
+          const p = document.createElement("i");
+          const x = Math.random() * rect.width;
+          const delay = Math.random() * 200;
+
+          // random-ish colors without hardcoding palette names
+          const hue = Math.floor(Math.random()*360);
+          p.style.left = x + "px";
+          p.style.top = "-20px";
+          p.style.background = `hsl(${hue} 90% 70%)`;
+          p.style.animationDelay = delay + "ms";
+          p.style.width = (6 + Math.random()*8) + "px";
+          p.style.height = (8 + Math.random()*14) + "px";
+
+          confettiEl.appendChild(p);
+          p.addEventListener("animationend", () => p.remove());
+        }
+      }
+
+      function toggleTheme(){
+        state.darkish = !state.darkish;
+
+        if(!state.darkish){
+          document.documentElement.style.setProperty("--bg1", "#fbfbff");
+          document.documentElement.style.setProperty("--bg2", "#f0fbff");
+          document.documentElement.style.setProperty("--text", "rgba(10,16,32,.92)");
+          document.documentElement.style.setProperty("--muted", "rgba(10,16,32,.65)");
+          toast("🌤️","Theme switched","Welcome to “Bright-but-still-cool” mode.");
+          log("THEME","Style Engine", `[${nowTime()}] Activated light-ish mode.`);
+          $("#mood").textContent = "Sunny";
+          state.mood = "Sunny";
+        }else{
+          document.documentElement.style.setProperty("--bg1", "#0b1020");
+          document.documentElement.style.setProperty("--bg2", "#0a2a2f");
+          document.documentElement.style.setProperty("--text", "rgba(255,255,255,.92)");
+          document.documentElement.style.setProperty("--muted", "rgba(255,255,255,.70)");
+          toast("🌙","Theme switched","Back to the cozy night mode.");
+          log("THEME","Style Engine", `[${nowTime()}] Activated dark-ish mode.`);
+          $("#mood").textContent = "Chill";
+          state.mood = "Chill";
+        }
+      }
+
+      function renameButton(){
+        const btn = $("#btnLaunch");
+        state.renamed = !state.renamed;
+        btn.innerHTML = state.renamed
+          ? "<span aria-hidden='true'>🦄</span> Summon Unicorn Sprinkles"
+          : "<span aria-hidden='true'>🚀</span> Launch Tiny Confetti";
+        toast("🪄", "Renamed", state.renamed ? "Button name updated. Very official." : "Button name restored. Also official.");
+        log("EDIT","UI Wizard", `[${nowTime()}] Button label toggled.`);
+      }
+
+      function surprise(){
+        const picks = ["✨","🧠","🦜","🥷","🛸","🫧","🧩","🦦","🧁"];
+        const e = picks[Math.floor(Math.random()*picks.length)];
+        confettiBurst(18 + Math.floor(Math.random()*20));
+        toast(e, "Surprise!", "A small celebration happened. Nothing to see here. Move along.");
+        log("WOW","Mischief Module", `[${nowTime()}] Surprise deployed (${e}).`);
+        bumpClicks();
+      }
+
+      function spinLogo(){
+        const logo = document.querySelector(".logo");
+        state.logoSpinning = !state.logoSpinning;
+        logo.style.transition = "transform 700ms cubic-bezier(.2,.8,.2,1)";
+        logo.style.transform = state.logoSpinning ? "rotate(360deg) scale(1.04)" : "rotate(0deg) scale(1)";
+        toast("🌀","Logo spin", state.logoSpinning ? "Wheeeee." : "Back to normal gravity.");
+        log("ANIM","Logo", `[${nowTime()}] Spin toggled.`);
+        bumpClicks();
+      }
+
+      function sendMessage(){
+        const txt = $("#txt");
+        const value = (txt.value || "").trim();
+        if(!value){
+          toast("🫥","Empty message","Type something first. Even “beep”.");
+          return;
+        }
+        log("MSG","You", `[${nowTime()}] ${value}`);
+        txt.value = "";
+        bumpClicks();
+
+        // playful auto-response
+        const replies = [
+          "Acknowledged. Filing under “Very Important Human Words”.",
+          "Copy that. Initiating harmless giggles.",
+          "Noted. This will definitely impress the future.",
+          "Understood. I will pretend I’m a real website now.",
+          "Message received. Deploying tiny dopamine…",
+        ];
+        const r = replies[Math.floor(Math.random()*replies.length)];
+        setTimeout(() => log("BOT","Page", `[${nowTime()}] ${r}`), 180);
+      }
+
+      function clearConsole(){
+        [...consoleEl.children].forEach((n) => n.remove());
+        log("CLEAR","System", `[${nowTime()}] Console cleared. Fresh slate achieved.`);
+        toast("🧹","Cleared","The mini console is now squeaky clean.");
+        bumpClicks();
+      }
+
+      function ping(){
+        log("PING","Network", `[${nowTime()}] pong (0ms). Totally believable.`);
+        toast("📡","Ping","pong. Latency: imagination-level.");
+        bumpClicks();
+      }
+
+      function randomJoke(){
+        const j = jokes[Math.floor(Math.random()*jokes.length)];
+        log("FUN","Joke", `[${nowTime()}] ${j}`);
+        toast("🥐","Random joke","Check the mini console.");
+        bumpClicks();
+      }
+
+      // Wiring
+      $("#btnLaunch").addEventListener("click", () => { confettiBurst(); toast("🎉","Confetti", "You have improved the universe by 0.3%."); log("FX","Confetti", `[${nowTime()}] Burst executed.`); bumpClicks(); });
+      $("#btnToggleTheme").addEventListener("click", () => { toggleTheme(); bumpClicks(); });
+      $("#btnRename").addEventListener("click", () => { renameButton(); bumpClicks(); });
+
+      $("#btnSurprise").addEventListener("click", surprise);
+      $("#btnSend").addEventListener("click", sendMessage);
+      $("#btnClear").addEventListener("click", clearConsole);
+
+      $("#btnPing").addEventListener("click", ping);
+      $("#btnJoke").addEventListener("click", randomJoke);
+      $("#btnSpin").addEventListener("click", spinLogo);
+
+      $("#txt").addEventListener("keydown", (e) => {
+        if(e.key === "Enter") sendMessage();
+      });
+
+      // Keyboard shortcuts
+      window.addEventListener("keydown", (e) => {
+        if(e.key === "/" && document.activeElement !== $("#txt")){
+          e.preventDefault();
+          $("#txt").focus();
+          toast("⌨️","Focused input","Type away.");
+          return;
+        }
+        if(e.key.toLowerCase() === "t"){ toggleTheme(); return; }
+        if(e.key.toLowerCase() === "s"){ surprise(); return; }
+      });
+
+      // Init
+      $("#year").textContent = String(new Date().getFullYear());
+      setFortune();
+      setInterval(setFortune, 7000);
+      log("BOOT","System", `[${nowTime()}] Fortune engine online.`);
+    })();
+  </script>
+</body>
+</html>
